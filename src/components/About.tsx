@@ -41,7 +41,7 @@ export function About() {
               <p key={paragraph}>{paragraph}</p>
             ))}
           </div>
-          <dl className="mt-9 grid gap-x-8 gap-y-5 sm:grid-cols-3">
+          <dl className="mt-9 grid gap-x-8 gap-y-5 sm:grid-cols-2">
             {about.facts.map((fact) => (
               <div key={fact.label} className="border-t border-line pt-4">
                 <dt className="text-[0.95rem] text-ember">{fact.label}</dt>
