@@ -5,7 +5,6 @@ import { GitHubProfiles } from './components/GitHubProfiles'
 import { Hero } from './components/Hero'
 import { InstallBar } from './components/InstallBar'
 import { Projects } from './components/Projects'
-import { RecordTable } from './components/RecordTable'
 import { SheetHeader } from './components/SheetHeader'
 import { SkillsAndCertifications } from './components/SkillsLegend'
 import { TitleBlock } from './components/TitleBlock'
@@ -22,7 +21,6 @@ function App() {
         <About />
         <Projects />
         <ClientWork />
-        <RecordTable />
         <SkillsAndCertifications />
         <GitHubProfiles />
       </main>

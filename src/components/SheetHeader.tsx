@@ -16,7 +16,7 @@ const links = [
 const groups: Record<string, string[]> = {
   about: ['about'],
   projects: ['projects'],
-  work: ['work', 'experience'],
+  work: ['work'],
   github: ['github'],
   contact: ['contact'],
 }

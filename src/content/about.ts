@@ -1,9 +1,10 @@
-// Drafted from the CV. Njuguna: correct anything that is off.
-// Kept short on purpose: the hero figures and the record table carry the detail.
+// Drafted for Njuguna to review: correct anything that is off.
+// Says what he does and what it changes for the people he works with.
+// It names no employer on purpose.
 export const about = {
   paragraphs: [
-    'I have spent more than ten years building software, from mobile and web applications to AI-powered systems.',
-    'Today I am an AWS ProServe consultant on supply-chain systems for the UN World Food Programme. I am as comfortable defending a system design with a client’s executive team as I am writing the code behind it.',
+    'I build AI systems and software that take slow, manual work off people’s hands.',
+    'With more than ten years across mobile, web and cloud, I take a problem from the first conversation to working software: the architecture, the code and the decisions in between. Teams I work with spend less time on workarounds and more on the work that matters.',
   ],
   facts: [
     { label: 'Based in', value: 'Nairobi, Kenya. Works remotely.' },

@@ -1,5 +1,5 @@
 import { about } from './content/about'
-import { education } from './content/record'
+import { education } from './content/education'
 import { profile } from './content/profile'
 
 export const siteUrl = (import.meta.env.VITE_SITE_URL as string | undefined)?.replace(/\/$/, '') ?? ''

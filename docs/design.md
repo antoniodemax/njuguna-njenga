@@ -5,9 +5,9 @@ Send visitors to Njuguna's live projects and his two GitHub profiles. Everything
 
 ## Page order
 1. **Hero**: "Hi, I am" and his name set edge to edge over an ember glow; role, one-line statement, buttons to the projects and GitHub; four figures from the CV that count up once as the page loads (about two seconds).
-2. **About me**: portrait in full colour, three paragraphs, three facts.
+2. **About me**: portrait in full colour, a lead sentence, one paragraph, two facts. It names no employer.
 3. **Projects**: six screenshot cards in two staggered columns, each with "Open live site" and, where public, "Code".
-4. **Client work**: the WFP Before/After diagram in a glass panel, then three one-paragraph results. Experience follows as a compact timeline, with skills and certifications in two fold-out panels.
+4. **Client work**: the WFP Before/After diagram in a glass panel, then three one-paragraph results. Skills and certifications follow in two fold-out panels. There is no Experience section.
 5. **More on GitHub**: two large glass panels, one per profile.
 6. **Contact**: six glass tiles.
 
