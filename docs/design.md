@@ -49,4 +49,4 @@ The header is a full-width frosted bar: logo and name on the left, plain text li
 - Copy and links (profile, about, client work, education): `src/content/`.
 - Projects, skills and certifications: the Supabase database, edited at `/admin`. The `src/content/*.snapshot.json` files are the copies built into the pages; `npm run build` refreshes them. Setup is in `docs/database.md`.
 - Colours, glass, glow and buttons: `src/index.css`.
-- The site address used for search engines and link previews, and the database address: `.env`.
+- The site address used for search engines and link previews, and the database address: `.env` locally (not committed; see `.env.example`) and the environment variables in Vercel.

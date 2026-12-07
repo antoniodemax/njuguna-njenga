@@ -1,7 +1,7 @@
 import { ArrowRight } from 'lucide-react'
-import { Link } from 'react-router-dom'
 import { useProjects } from '../hooks/useProjects'
 import { featuredProjects } from '../lib/projects'
+import { Link } from '../lib/router'
 import { ProjectCard } from './ProjectCard'
 
 /** Home page: the projects the owner chose to show here, and the way to the full list. */

@@ -1,8 +1,8 @@
 import { FileText, Menu, X } from 'lucide-react'
 import { useEffect, useId, useState } from 'react'
-import { useLocation } from 'react-router-dom'
 import { profile } from '../content/profile'
 import { useActiveSection } from '../hooks/useActiveSection'
+import { usePath } from '../lib/path'
 import { Logo } from './Logo'
 
 const links = [
@@ -23,7 +23,7 @@ const groups: Record<string, string[]> = {
 }
 
 export function SheetHeader() {
-  const { pathname } = useLocation()
+  const pathname = usePath()
   const onHome = pathname === '/'
   const section = useActiveSection(groups)
   // Away from the home page the links lead back to its sections, and the projects page counts as "Projects".

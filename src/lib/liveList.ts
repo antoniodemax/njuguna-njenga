@@ -41,7 +41,9 @@ export function createLiveList<T>(label: string, snapshot: T[], load: () => Prom
     useEffect(() => {
       if (requested) return
       requested = true
-      void refresh()
+      // Wait until the browser is idle, so this never competes with drawing the page.
+      if ('requestIdleCallback' in window) window.requestIdleCallback(() => void refresh(), { timeout: 2000 })
+      else setTimeout(() => void refresh(), 200)
     }, [])
     return list
   }

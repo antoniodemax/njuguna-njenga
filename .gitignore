@@ -8,6 +8,11 @@ pnpm-debug.log*
 lerna-debug.log*
 
 node_modules
+
+# Environment files stay on the machine. .env.example shows which values are needed.
+.env
+.env.*
+!.env.example
 dist
 dist-ssr
 *.local

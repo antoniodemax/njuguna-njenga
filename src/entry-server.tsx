@@ -1,9 +1,9 @@
 import { StrictMode } from 'react'
 import { renderToString } from 'react-dom/server'
-import { StaticRouter } from 'react-router-dom'
 import App from './App.tsx'
 import { snapshotProjects } from './hooks/useProjects'
 import { supabaseUrl } from './lib/projects'
+import { Router } from './lib/router'
 
 export { profileJsonLd, siteUrl } from './seo'
 export { supabaseUrl }
@@ -15,9 +15,9 @@ export const projectCount = snapshotProjects.length
 export function render(url: string) {
   return renderToString(
     <StrictMode>
-      <StaticRouter location={url}>
+      <Router path={url}>
         <App />
-      </StaticRouter>
+      </Router>
     </StrictMode>,
   )
 }

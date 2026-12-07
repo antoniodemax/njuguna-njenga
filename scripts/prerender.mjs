@@ -31,6 +31,8 @@ const preloads = ['barlow-condensed-latin-700-normal', 'barlow-condensed-latin-6
   .map((name) => assets.find((file) => file.startsWith(name) && file.endsWith('.woff2')))
   .filter(Boolean)
   .map((file) => `<link rel="preload" href="/assets/${file}" as="font" type="font/woff2" crossorigin />`)
+// Screenshots and the live lists come from the database's address: open that connection early.
+if (supabaseUrl) preloads.unshift(`<link rel="preconnect" href="${new URL(supabaseUrl).origin}" crossorigin />`)
 html = html.replace('<title>', `${preloads.join('\n    ')}\n    <title>`)
 
 // "<" is escaped so nothing in the data can close the script tag early.
