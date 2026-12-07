@@ -1,8 +1,9 @@
-import { ArrowDown, ArrowUp, Pencil, Plus, Trash2 } from 'lucide-react'
+import { Pencil, Plus, Trash2 } from 'lucide-react'
 import { useState, type FormEvent } from 'react'
 import { refreshCertifications } from '../hooks/useSkills'
 import { CERTIFICATION_COLUMNS, groupCertifications, type Certification } from '../lib/skills'
 import { deleteRow, insertRow, swapPositions, updateRow } from './api'
+import { OrderButtons, OrderHint } from './OrderButtons'
 import { alertBox, dangerButton, dangerIconButton, fieldHint, fieldLabel, iconButton, pageTitle } from './ui'
 import { useRows } from './useRows'
 
@@ -157,8 +158,12 @@ export function CertificationsAdmin() {
 
       {rows.length === 0 && <p className="mt-10 border-t border-line pt-8 text-muted">Nothing here yet. Add the first one.</p>}
 
+      {rows.length > 0 && (
+        <OrderHint>Under each heading, the site lists them in this order, top first. Use the arrows to move one earlier or later. To move one to another heading, edit it.</OrderHint>
+      )}
+
       {groups.map((group) => (
-        <section key={group.name} aria-label={group.name} className="mt-10">
+        <section key={group.name} aria-label={group.name} className="mt-8 first-of-type:mt-5">
           <h2 className="font-display text-2xl font-semibold">
             {group.name} <span className="font-sans text-[0.95rem] font-normal text-muted">({group.items.length})</span>
           </h2>
@@ -195,24 +200,14 @@ export function CertificationsAdmin() {
                   </div>
                 ) : (
                   <div className="flex shrink-0 items-center gap-2">
-                    <button
-                      type="button"
-                      disabled={busy || index === 0}
-                      onClick={() => void change(() => swapPositions('certifications', row, group.items[index - 1]))}
-                      aria-label={`Move ${row.name} up`}
-                      className={iconButton}
-                    >
-                      <ArrowUp size={19} strokeWidth={2} aria-hidden="true" />
-                    </button>
-                    <button
-                      type="button"
-                      disabled={busy || index === group.items.length - 1}
-                      onClick={() => void change(() => swapPositions('certifications', group.items[index + 1], row))}
-                      aria-label={`Move ${row.name} down`}
-                      className={iconButton}
-                    >
-                      <ArrowDown size={19} strokeWidth={2} aria-hidden="true" />
-                    </button>
+                    <OrderButtons
+                      name={row.name}
+                      place={index + 1}
+                      total={group.items.length}
+                      busy={busy}
+                      onUp={() => void change(() => swapPositions('certifications', row, group.items[index - 1]))}
+                      onDown={() => void change(() => swapPositions('certifications', group.items[index + 1], row))}
+                    />
                     <button
                       type="button"
                       disabled={busy}

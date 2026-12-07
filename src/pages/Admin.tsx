@@ -1,8 +1,9 @@
 import type { Session } from '@supabase/supabase-js'
-import { ArrowDown, ArrowUp, ExternalLink, Pencil, Plus, Trash2 } from 'lucide-react'
+import { ExternalLink, Pencil, Plus, Trash2 } from 'lucide-react'
 import { useCallback, useEffect, useState, type FormEvent, type ReactNode } from 'react'
 import { createProject, deleteProject, listProjects, saveOrder, updateProject, type ProjectInput } from '../admin/api'
 import { CertificationsAdmin } from '../admin/CertificationsAdmin'
+import { OrderButtons, OrderHint } from '../admin/OrderButtons'
 import { ProjectForm } from '../admin/ProjectForm'
 import { Sidebar, type Section } from '../admin/Sidebar'
 import { SkillsAdmin } from '../admin/SkillsAdmin'
@@ -202,7 +203,9 @@ function ProjectsAdmin() {
       {rows.length === 0 ? (
         <p className="mt-10 border-t border-line pt-8 text-muted">No projects yet. Add the first one.</p>
       ) : (
-        <ol className="mt-10 grid gap-3">
+        <>
+          <OrderHint>The site shows projects in this order, top first. Use the arrows to move one earlier or later. “Home page” decides whether it also appears on the front page.</OrderHint>
+          <ol className="mt-3 grid gap-3">
           {rows.map((row, index) => (
             <li key={row.id} className="glass flex flex-wrap items-center gap-x-5 gap-y-4 rounded-3xl p-4 sm:flex-nowrap">
               <img
@@ -254,24 +257,14 @@ function ProjectsAdmin() {
                     </span>
                     Home page
                   </button>
-                  <button
-                    type="button"
-                    disabled={busy || index === 0}
-                    onClick={() => void move(index, -1)}
-                    aria-label={`Move ${row.name} up`}
-                    className={iconButton}
-                  >
-                    <ArrowUp size={19} strokeWidth={2} aria-hidden="true" />
-                  </button>
-                  <button
-                    type="button"
-                    disabled={busy || index === rows.length - 1}
-                    onClick={() => void move(index, 1)}
-                    aria-label={`Move ${row.name} down`}
-                    className={iconButton}
-                  >
-                    <ArrowDown size={19} strokeWidth={2} aria-hidden="true" />
-                  </button>
+                  <OrderButtons
+                    name={row.name}
+                    place={index + 1}
+                    total={rows.length}
+                    busy={busy}
+                    onUp={() => void move(index, -1)}
+                    onDown={() => void move(index, 1)}
+                  />
                   <button
                     type="button"
                     disabled={busy}
@@ -297,7 +290,8 @@ function ProjectsAdmin() {
               )}
             </li>
           ))}
-        </ol>
+          </ol>
+        </>
       )}
     </>
   )

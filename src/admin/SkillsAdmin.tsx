@@ -1,8 +1,9 @@
-import { ArrowDown, ArrowUp, Pencil, Plus, Trash2 } from 'lucide-react'
+import { Pencil, Plus, Trash2 } from 'lucide-react'
 import { useState, type FormEvent } from 'react'
 import { refreshSkills } from '../hooks/useSkills'
 import { parseSkillItems, SKILL_COLUMNS, type SkillGroup } from '../lib/skills'
 import { deleteRow, insertRow, swapPositions, updateRow } from './api'
+import { OrderButtons, OrderHint } from './OrderButtons'
 import { alertBox, dangerButton, dangerIconButton, fieldHint, fieldLabel, iconButton, pageTitle } from './ui'
 import { useRows } from './useRows'
 
@@ -121,7 +122,9 @@ export function SkillsAdmin() {
       {rows.length === 0 ? (
         <p className="mt-10 border-t border-line pt-8 text-muted">No skills yet. Add the first area.</p>
       ) : (
-        <ol className="mt-10 grid gap-3">
+        <>
+          <OrderHint>The site lists skill areas in this order, top first. Use the arrows to move one earlier or later.</OrderHint>
+          <ol className="mt-3 grid gap-3">
           {rows.map((row, index) => (
             <li key={row.id} className="glass flex flex-wrap items-center gap-x-5 gap-y-4 rounded-3xl p-5 md:flex-nowrap">
               <div className="min-w-0 flex-1 basis-[16rem]">
@@ -151,24 +154,14 @@ export function SkillsAdmin() {
                 </div>
               ) : (
                 <div className="flex shrink-0 items-center gap-2">
-                  <button
-                    type="button"
-                    disabled={busy || index === 0}
-                    onClick={() => void change(() => swapPositions('skill_groups', row, rows[index - 1]))}
-                    aria-label={`Move ${row.name} up`}
-                    className={iconButton}
-                  >
-                    <ArrowUp size={19} strokeWidth={2} aria-hidden="true" />
-                  </button>
-                  <button
-                    type="button"
-                    disabled={busy || index === rows.length - 1}
-                    onClick={() => void change(() => swapPositions('skill_groups', rows[index + 1], row))}
-                    aria-label={`Move ${row.name} down`}
-                    className={iconButton}
-                  >
-                    <ArrowDown size={19} strokeWidth={2} aria-hidden="true" />
-                  </button>
+                  <OrderButtons
+                    name={row.name}
+                    place={index + 1}
+                    total={rows.length}
+                    busy={busy}
+                    onUp={() => void change(() => swapPositions('skill_groups', row, rows[index - 1]))}
+                    onDown={() => void change(() => swapPositions('skill_groups', rows[index + 1], row))}
+                  />
                   <button
                     type="button"
                     disabled={busy}
@@ -188,7 +181,8 @@ export function SkillsAdmin() {
               )}
             </li>
           ))}
-        </ol>
+          </ol>
+        </>
       )}
     </>
   )
