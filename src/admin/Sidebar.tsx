@@ -1,6 +1,7 @@
-import { Award, ExternalLink, FolderKanban, Layers, LogOut, Menu, PanelLeftClose, PanelLeftOpen, X } from 'lucide-react'
+import { Award, Download, ExternalLink, FolderKanban, Layers, LogOut, Menu, PanelLeftClose, PanelLeftOpen, X } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { Logo } from '../components/Logo'
+import { useInstallPrompt } from '../hooks/useInstallPrompt'
 
 export type Section = 'projects' | 'skills' | 'certifications'
 
@@ -34,6 +35,8 @@ export function Sidebar({ section, onSelect, counts, onSignOut }: Props) {
   const [collapsed, setCollapsed] = useState(() => localStorage.getItem(COLLAPSED_KEY) === '1')
   const [open, setOpen] = useState(false)
   const current = sections.find((item) => item.id === section)!
+  // Offered only while the browser says the admin can be installed, and gone once it has been.
+  const { canInstall, install } = useInstallPrompt()
 
   useEffect(() => {
     if (!open) return
@@ -144,6 +147,12 @@ export function Sidebar({ section, onSelect, counts, onSignOut }: Props) {
             <ExternalLink size={20} strokeWidth={1.9} aria-hidden="true" className="shrink-0" />
             <span className={`whitespace-nowrap ${text}`}>View site</span>
           </a>
+          {canInstall && (
+            <button type="button" onClick={() => void install()} title={collapsed ? 'Install as an app' : undefined} aria-label="Install as an app" className={`${row} ${centred} ${quiet}`}>
+              <Download size={20} strokeWidth={1.9} aria-hidden="true" className="shrink-0" />
+              <span className={`whitespace-nowrap ${text}`}>Install as an app</span>
+            </button>
+          )}
           <button type="button" onClick={onSignOut} title={collapsed ? 'Sign out' : undefined} aria-label="Sign out" className={`${row} ${centred} ${quiet}`}>
             <LogOut size={20} strokeWidth={1.9} aria-hidden="true" className="shrink-0" />
             <span className={`whitespace-nowrap ${text}`}>Sign out</span>

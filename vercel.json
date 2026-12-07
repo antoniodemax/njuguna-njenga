@@ -45,7 +45,7 @@
       ]
     },
     {
-      "source": "/manifest.webmanifest",
+      "source": "/(manifest|admin).webmanifest",
       "headers": [
         {
           "key": "Content-Type",

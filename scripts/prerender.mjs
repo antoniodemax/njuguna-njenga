@@ -87,6 +87,13 @@ let admin = withHead(template.replace(/\s*<script type="application\/ld\+json">[
   description: 'Sign-in for the owner of this site.',
 })
 admin = swap(admin, /<meta name="robots" content="[^"]*" \/>/, '<meta name="robots" content="noindex, nofollow" />')
+// Its own manifest, so the owner can install the admin as an app that opens straight to it.
+admin = swap(admin, /<link rel="manifest" href="[^"]*" \/>/, '<link rel="manifest" href="/admin.webmanifest" />')
+admin = swap(
+  admin,
+  /<meta name="apple-mobile-web-app-title" content="[^"]*" \/>/,
+  '<meta name="apple-mobile-web-app-title" content="Site admin" />',
+)
 await mkdir(path.join(dist, 'admin'), { recursive: true })
 await writeFile(path.join(dist, 'admin', 'index.html'), admin)
 
@@ -114,7 +121,7 @@ await writeFile(
 
 // Service worker: save the pages and everything they need on the device.
 // Font files for scripts the site never uses and the unused stylesheet are left out.
-const publicFiles = (await readdir(dist)).filter((file) => /\.(png|svg|pdf|webmanifest)$/.test(file) && !file.startsWith('screenshot-') && file !== 'og.png')
+const publicFiles = (await readdir(dist)).filter((file) => /\.(png|svg|pdf|webmanifest)$/.test(file) && !file.startsWith('screenshot-') && file !== 'og.png' && file !== 'admin.webmanifest')
 const assetFiles = (await readdir(path.join(dist, 'assets'))).filter((file) => !file.endsWith('.css') && !file.endsWith('.woff'))
 // Screenshots that ship with the site (public/shots/). Uploaded ones are saved as they are viewed.
 const shots = [...new Set((home + allProjects).match(/\/shots\/[\w.-]+/g) ?? [])]
