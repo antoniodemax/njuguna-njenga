@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
+import { snapshotProjects as projects } from '../hooks/useProjects'
 import { profile } from './profile'
-import { projects } from './projects'
 import { systems } from './systems'
 
 describe('system diagrams', () => {

@@ -1,0 +1,74 @@
+[
+  {
+    "id": "3f6c1a52-8d0e-4b7a-9c1f-5e2a7d4b9a01",
+    "name": "Ethanel",
+    "category": "Real estate",
+    "status": "Live, with demo data",
+    "line": "Homes and plots to rent, buy or lease in Kenya. Contact the agency on WhatsApp in one tap, and rent goes straight to the landlord’s own M-Pesa.",
+    "image_url": "https://rlurkcntwksrxvugsmgx.supabase.co/storage/v1/object/public/project-images/ethanel.webp",
+    "live_url": "https://ethanel-platform.vercel.app/",
+    "repo_url": "https://github.com/simpleHacker0893/ethanel-real-estate-management",
+    "featured": true,
+    "position": 1
+  },
+  {
+    "id": "7a2e9b14-3c5d-4f68-8b21-6d0c3e5f8a02",
+    "name": "Venture Route",
+    "category": "AI reasoning",
+    "status": "Live demo",
+    "line": "Turns a founder’s plain-language venture brief into an evidence-backed route through the BASIX ecosystem, decided by MeTTa graph rules.",
+    "image_url": "https://rlurkcntwksrxvugsmgx.supabase.co/storage/v1/object/public/project-images/venture-route.webp",
+    "live_url": "https://basix-venture-route.vercel.app/",
+    "repo_url": "https://github.com/simpleHacker0893/basix-venture-route",
+    "featured": true,
+    "position": 2
+  },
+  {
+    "id": "b8d4f026-1e7a-4c39-a5d2-9f4b6c1e7a03",
+    "name": "AI Chief of Staff",
+    "category": "AI assistant",
+    "status": "Live demo",
+    "line": "An AI assistant for executive work, built with Next.js, the OpenAI API and PostgreSQL.",
+    "image_url": "https://rlurkcntwksrxvugsmgx.supabase.co/storage/v1/object/public/project-images/chief-of-staff.webp",
+    "live_url": "https://org-ai-chief-of-staff.vercel.app",
+    "repo_url": null,
+    "featured": true,
+    "position": 3
+  },
+  {
+    "id": "c5e1a738-6b2f-4d90-b3e4-2a8d7f0c5b04",
+    "name": "Smart Fundi Connect",
+    "category": "Local services",
+    "status": "Live demo",
+    "line": "A hub that connects people with verified local service providers.",
+    "image_url": "https://rlurkcntwksrxvugsmgx.supabase.co/storage/v1/object/public/project-images/smart-fundi.webp",
+    "live_url": "https://smart-fundi-connect.vercel.app",
+    "repo_url": null,
+    "featured": true,
+    "position": 4
+  },
+  {
+    "id": "d9f3c84a-2a6e-4e15-8c7b-4b1e9a3d6c05",
+    "name": "Shujaa Storyteller",
+    "category": "Education",
+    "status": "Live demo",
+    "line": "An educational app that tells the stories of Kenyan heroes.",
+    "image_url": "https://rlurkcntwksrxvugsmgx.supabase.co/storage/v1/object/public/project-images/shujaa.webp",
+    "live_url": "https://kenya-mashujaa-heroes-storyteller.vercel.app",
+    "repo_url": "https://github.com/snjugunanjenga/shujaa-storyteller",
+    "featured": true,
+    "position": 5
+  },
+  {
+    "id": "e0a7d95b-4f3c-4a26-9d8e-7c5f2b6e1d06",
+    "name": "Digital Evidence Vault",
+    "category": "Safety",
+    "status": "Hackathon prototype",
+    "line": "A secure vault for digital evidence, built for a hackathon on gender-based violence.",
+    "image_url": "https://rlurkcntwksrxvugsmgx.supabase.co/storage/v1/object/public/project-images/evidence-vault.webp",
+    "live_url": "https://v0-digital-evidence-vault-gbv-hacka.vercel.app",
+    "repo_url": "https://github.com/snjugunanjenga/v0-digital-evidence-vault-gbv-hackathon",
+    "featured": true,
+    "position": 6
+  }
+]

@@ -165,6 +165,27 @@
   }
 }
 
+/* Form fields in the owner's admin */
+@utility field {
+  display: block;
+  width: 100%;
+  min-height: 2.75rem;
+  border-radius: 0.875rem;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.05);
+  padding: 0.55rem 0.9rem;
+  color: var(--fg);
+
+  &::placeholder {
+    color: rgba(185, 174, 164, 0.6);
+  }
+
+  &:focus-visible {
+    outline-offset: 0;
+    border-color: var(--ember);
+  }
+}
+
 /* Hero entrance: the name is drafted, then built.
    1. "Hi, I am" rises in.  2. The name appears as a thin outline, like a drawing.
    3. An ember scan line crosses it once, inking the letters solid behind it, while the
@@ -257,6 +278,11 @@
     opacity: 0.22;
     scale: 0.86;
   }
+}
+
+/* Project cards on the "All projects" page rise in, one after another, when the list changes. */
+.card-rise {
+  animation: hero-rise 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
 /* Install bar on phones: slides up once from the bottom edge. */

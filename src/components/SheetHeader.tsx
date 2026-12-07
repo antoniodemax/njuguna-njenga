@@ -1,5 +1,6 @@
 import { FileText, Menu, X } from 'lucide-react'
 import { useEffect, useId, useState } from 'react'
+import { useLocation } from 'react-router-dom'
 import { profile } from '../content/profile'
 import { useActiveSection } from '../hooks/useActiveSection'
 import { Logo } from './Logo'
@@ -22,7 +23,12 @@ const groups: Record<string, string[]> = {
 }
 
 export function SheetHeader() {
-  const active = useActiveSection(groups)
+  const { pathname } = useLocation()
+  const onHome = pathname === '/'
+  const section = useActiveSection(groups)
+  // Away from the home page the links lead back to its sections, and the projects page counts as "Projects".
+  const active = onHome ? section : pathname.startsWith('/projects') ? 'projects' : null
+  const base = onHome ? '' : '/'
   const [open, setOpen] = useState(false)
   const menuId = useId()
   const MenuIcon = open ? X : Menu
@@ -40,7 +46,7 @@ export function SheetHeader() {
     <header className="glass sticky top-0 z-30 h-[4.5rem] border-x-0! border-t-0! px-5 sm:px-8">
       <div className="mx-auto flex h-full max-w-[1200px] items-center justify-between gap-4">
         <a
-          href="#top"
+          href={onHome ? '#top' : '/'}
           onClick={() => setOpen(false)}
           className="flex min-h-11 shrink-0 items-center gap-3 font-display text-2xl font-bold"
         >
@@ -56,8 +62,8 @@ export function SheetHeader() {
               return (
                 <li key={link.id}>
                   <a
-                    href={`#${link.id}`}
-                    aria-current={current ? 'location' : undefined}
+                    href={`${base}#${link.id}`}
+                    aria-current={current ? (onHome ? 'location' : 'page') : undefined}
                     className={`flex min-h-11 items-center px-3 font-display text-[1.35rem] font-semibold underline-offset-[10px] transition-colors duration-200 ${
                       current
                         ? 'text-fg underline decoration-ember decoration-[3px]'
@@ -103,9 +109,9 @@ export function SheetHeader() {
               return (
                 <li key={link.id} className="border-b border-line last:border-b-0">
                   <a
-                    href={`#${link.id}`}
+                    href={`${base}#${link.id}`}
                     onClick={() => setOpen(false)}
-                    aria-current={current ? 'location' : undefined}
+                    aria-current={current ? (onHome ? 'location' : 'page') : undefined}
                     className={`flex min-h-14 items-center font-display text-2xl font-semibold underline-offset-[8px] ${
                       current ? 'underline decoration-ember decoration-[3px]' : ''
                     }`}

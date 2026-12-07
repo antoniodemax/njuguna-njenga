@@ -1,5 +1,6 @@
 import { StrictMode } from 'react'
 import { createRoot, hydrateRoot } from 'react-dom/client'
+import { BrowserRouter } from 'react-router-dom'
 // Latin subsets only: the site is in English, so the other scripts are never needed.
 import '@fontsource/barlow/latin-400.css'
 import '@fontsource/barlow/latin-600.css'
@@ -11,7 +12,9 @@ import App from './App.tsx'
 const root = document.getElementById('root')!
 const app = (
   <StrictMode>
-    <App />
+    <BrowserRouter>
+      <App />
+    </BrowserRouter>
   </StrictMode>
 )
 

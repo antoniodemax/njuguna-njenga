@@ -3,10 +3,15 @@
 ## Purpose
 Send visitors to Njuguna's live projects and his two GitHub profiles. Everything else on the page is supporting proof.
 
-## Page order
+## Pages
+- `/`: the home page, in the order below.
+- `/projects`: every project. The header, then "Everything I have built" over an ember glow, filter pills (one per kind, the chosen one in ember), and the cards in a grid of up to three columns. Cards rise in when the list changes.
+- `/admin`: the owner's sign-in and project list. Not linked from the site and hidden from search engines. See `docs/database.md`.
+
+## Home page order
 1. **Hero**: "Hi, I am" and his name set edge to edge over an ember glow; role, one-line statement, buttons to the projects and GitHub; four figures from the CV that count up once as the page loads (about two seconds).
 2. **About me**: portrait in full colour, a lead sentence, one paragraph, two facts. It names no employer.
-3. **Projects**: six screenshot cards in two staggered columns, each with "Open live site" and, where public, "Code".
+3. **Projects**: the projects the owner has switched on for the home page, as screenshot cards in two staggered columns, each with "Open live site" and, where public, "Code". Below them, "View all projects" opens `/projects`.
 4. **Client work**: the WFP Before/After diagram in a glass panel, then three one-paragraph results. Skills and certifications follow in two fold-out panels. There is no Experience section.
 5. **More on GitHub**: two large glass panels, one per profile.
 6. **Contact**: six glass tiles.
@@ -27,7 +32,7 @@ The header is a full-width frosted bar: logo and name on the left, plain text li
 
 - One dark theme. No light mode.
 - Glass is used for things you act on or look at: the header bar, the GitHub panels, the diagram, the fold-outs, the contact tiles. Headings and paragraphs sit on the ground.
-- The ember glow appears three times: behind the hero, behind the GitHub panels, behind the contact tiles. Elsewhere the ground is plain.
+- The ember glow appears three times on the home page: behind the hero, behind the GitHub panels, behind the contact tiles. Elsewhere the ground is plain. The projects page has it once, behind its heading.
 - Type: Barlow Condensed for headings, Barlow for body. Panels have 24px corners; buttons are pills.
 - Motion: the hero figures count up once on load, cards lift on hover, and the diagram builds itself when it scrolls into view. Nothing loops. All of it is skipped for visitors who prefer reduced motion.
 
@@ -41,6 +46,7 @@ The header is a full-width frosted bar: logo and name on the left, plain text li
 - `src/assets/hero-portrait.(png|webp)`: a cut-out portrait with a transparent background. When present it stands in front of the name in the hero. Needs a sharp, front-facing, chest-up photo at least 1500px wide.
 
 ## Where things live
-- All copy and links: `src/content/`.
+- All copy and links except the projects: `src/content/`.
+- Projects: the Supabase database, edited at `/admin`. `src/content/projects.snapshot.json` is the copy built into the pages; `npm run build` refreshes it. Setup is in `docs/database.md`.
 - Colours, glass, glow and buttons: `src/index.css`.
-- The site address used for search engines and link previews: `.env`.
+- The site address used for search engines and link previews, and the database address: `.env`.
