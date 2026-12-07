@@ -35,8 +35,14 @@ export function Sidebar({ section, onSelect, counts, onSignOut }: Props) {
   const [collapsed, setCollapsed] = useState(() => localStorage.getItem(COLLAPSED_KEY) === '1')
   const [open, setOpen] = useState(false)
   const current = sections.find((item) => item.id === section)!
-  // Offered only while the browser says the admin can be installed, and gone once it has been.
+  // Chrome on Android and computers can install in one tap. Other browsers cannot be asked,
+  // so there the same button shows where the option is in the browser's own menu.
   const { canInstall, install } = useInstallPrompt()
+  const [installHelp, setInstallHelp] = useState(false)
+  // Already opened from its home-screen icon: nothing left to install.
+  const [installed] = useState(
+    () => window.matchMedia('(display-mode: standalone)').matches || (navigator as { standalone?: boolean }).standalone === true,
+  )
 
   useEffect(() => {
     if (!open) return
@@ -147,11 +153,37 @@ export function Sidebar({ section, onSelect, counts, onSignOut }: Props) {
             <ExternalLink size={20} strokeWidth={1.9} aria-hidden="true" className="shrink-0" />
             <span className={`whitespace-nowrap ${text}`}>View site</span>
           </a>
-          {canInstall && (
-            <button type="button" onClick={() => void install()} title={collapsed ? 'Install as an app' : undefined} aria-label="Install as an app" className={`${row} ${centred} ${quiet}`}>
-              <Download size={20} strokeWidth={1.9} aria-hidden="true" className="shrink-0" />
-              <span className={`whitespace-nowrap ${text}`}>Install as an app</span>
-            </button>
+          {!installed && (
+            <>
+              {installHelp && !canInstall && (
+                <div className={`mb-1 rounded-xl border border-line bg-white/5 px-3.5 py-3 text-[0.95rem] leading-snug ${text}`}>
+                  <p className="font-semibold">Put the admin on your home screen</p>
+                  <p className="mt-2 text-muted">
+                    <span className="font-semibold text-fg">Android:</span> open the browser menu (the three dots) and tap
+                    “Add to Home screen” or “Install app”.
+                  </p>
+                  <p className="mt-2 text-muted">
+                    <span className="font-semibold text-fg">iPhone:</span> tap the share button, then “Add to Home Screen”.
+                  </p>
+                </div>
+              )}
+              <button
+                type="button"
+                onClick={() => {
+                  if (canInstall) return void install()
+                  // The steps need room to be read, so open the menu out if it is folded.
+                  if (collapsed) toggle()
+                  setInstallHelp((value) => !value)
+                }}
+                aria-expanded={canInstall ? undefined : installHelp}
+                title={collapsed ? 'Install as an app' : undefined}
+                aria-label="Install as an app"
+                className={`${row} ${centred} ${quiet}`}
+              >
+                <Download size={20} strokeWidth={1.9} aria-hidden="true" className="shrink-0" />
+                <span className={`whitespace-nowrap ${text}`}>Install as an app</span>
+              </button>
+            </>
           )}
           <button type="button" onClick={onSignOut} title={collapsed ? 'Sign out' : undefined} aria-label="Sign out" className={`${row} ${centred} ${quiet}`}>
             <LogOut size={20} strokeWidth={1.9} aria-hidden="true" className="shrink-0" />
