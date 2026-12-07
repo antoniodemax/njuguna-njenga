@@ -6,7 +6,7 @@ Send visitors to Njuguna's live projects and his two GitHub profiles. Everything
 ## Pages
 - `/`: the home page, in the order below.
 - `/projects`: every project. The header, then "Everything I have built" over an ember glow, filter pills (one per kind, the chosen one in ember), and the cards in a grid of up to three columns. Cards rise in when the list changes.
-- `/admin`: the owner's sign-in, then tabs for projects, skills and certifications. Not linked from the site and hidden from search engines. See `docs/database.md`.
+- `/admin`: the owner's sign-in, then a menu at the left edge for projects, skills and certifications, each with its count and the current one marked in ember. The menu folds to a rail of icons on wide screens and slides in from a menu button below 1024px. Not linked from the site and hidden from search engines. See `docs/database.md`.
 
 ## Home page order
 1. **Hero**: "Hi, I am" and his name set edge to edge over an ember glow; role, one-line statement, buttons to the projects and GitHub; four figures from the CV that count up once as the page loads (about two seconds).

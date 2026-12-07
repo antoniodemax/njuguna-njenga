@@ -1,17 +1,20 @@
 import type { Session } from '@supabase/supabase-js'
-import { ArrowDown, ArrowUp, ExternalLink, LogOut, Pencil, Plus, Trash2 } from 'lucide-react'
+import { ArrowDown, ArrowUp, ExternalLink, Pencil, Plus, Trash2 } from 'lucide-react'
 import { useCallback, useEffect, useState, type FormEvent, type ReactNode } from 'react'
 import { createProject, deleteProject, listProjects, saveOrder, updateProject, type ProjectInput } from '../admin/api'
 import { CertificationsAdmin } from '../admin/CertificationsAdmin'
 import { ProjectForm } from '../admin/ProjectForm'
+import { Sidebar, type Section } from '../admin/Sidebar'
 import { SkillsAdmin } from '../admin/SkillsAdmin'
 import { iconButton } from '../admin/ui'
 import { Logo } from '../components/Logo'
-import { refreshProjects } from '../hooks/useProjects'
+import { refreshProjects, useProjects } from '../hooks/useProjects'
+import { useCertifications, useSkills } from '../hooks/useSkills'
 import type { ProjectRow } from '../lib/projects'
 import { supabase } from '../lib/supabase'
 
-function Shell({ children, onSignOut }: { children: ReactNode; onSignOut?: () => void }) {
+/** The frame for the screens shown before sign-in. */
+function Shell({ children }: { children: ReactNode }) {
   return (
     <>
       <header className="glass sticky top-0 z-30 h-[4.5rem] border-x-0! border-t-0! px-5 sm:px-8">
@@ -25,12 +28,6 @@ function Shell({ children, onSignOut }: { children: ReactNode; onSignOut?: () =>
               <ExternalLink size={17} strokeWidth={2} aria-hidden="true" />
               <span className="max-sm:sr-only">View site</span>
             </a>
-            {onSignOut && (
-              <button type="button" onClick={onSignOut} className="btn btn-ghost cursor-pointer">
-                <LogOut size={17} strokeWidth={2} aria-hidden="true" />
-                <span className="max-sm:sr-only">Sign out</span>
-              </button>
-            )}
           </div>
         </div>
       </header>
@@ -306,15 +303,33 @@ function ProjectsAdmin() {
   )
 }
 
-const tabs = [
-  { id: 'projects', label: 'Projects' },
-  { id: 'skills', label: 'Skills' },
-  { id: 'certifications', label: 'Certifications' },
-] as const
+/** What the owner sees once signed in: the menu at the side and the section picked from it. */
+function Workspace({ onSignOut }: { onSignOut: () => void }) {
+  const [section, setSection] = useState<Section>('projects')
+  // The same lists the public pages show, so the counts follow every change made here.
+  const counts = {
+    projects: useProjects().length,
+    skills: useSkills().reduce((total, group) => total + group.items.length, 0),
+    certifications: useCertifications().length,
+  }
+
+  return (
+    <div className="lg:flex">
+      <Sidebar section={section} onSelect={setSection} counts={counts} onSignOut={onSignOut} />
+      <main className="relative min-h-dvh min-w-0 flex-1 overflow-hidden px-5 py-10 sm:px-8 lg:px-12 lg:py-14">
+        <div aria-hidden="true" className="glow left-1/2 top-[-18rem] h-[30rem] w-[80%] -translate-x-1/2 opacity-60" />
+        <div className="relative mx-auto max-w-[1000px]">
+          {section === 'projects' && <ProjectsAdmin />}
+          {section === 'skills' && <SkillsAdmin />}
+          {section === 'certifications' && <CertificationsAdmin />}
+        </div>
+      </main>
+    </div>
+  )
+}
 
 /** The owner's page for adding, editing, ordering and removing projects, skills and certifications. */
 export default function Admin() {
-  const [tab, setTab] = useState<(typeof tabs)[number]['id']>('projects')
   // undefined while the saved sign-in is being checked.
   const [session, setSession] = useState<Session | null | undefined>(undefined)
 
@@ -344,28 +359,7 @@ export default function Admin() {
   if (session === undefined) return <Shell>{null}</Shell>
 
   return session ? (
-    <Shell onSignOut={() => void supabase!.auth.signOut()}>
-      <nav aria-label="What to edit" className="mb-10 flex flex-wrap gap-2">
-        {tabs.map((item) => (
-          <button
-            key={item.id}
-            type="button"
-            aria-current={tab === item.id ? 'page' : undefined}
-            onClick={() => setTab(item.id)}
-            className={`flex min-h-11 cursor-pointer items-center rounded-full border px-5 font-display text-[1.0625rem] font-semibold transition-colors duration-200 ${
-              tab === item.id
-                ? 'border-ember bg-ember text-[#1a0d05]'
-                : 'border-line bg-white/5 hover:border-white/40 hover:bg-white/10'
-            }`}
-          >
-            {item.label}
-          </button>
-        ))}
-      </nav>
-      {tab === 'projects' && <ProjectsAdmin />}
-      {tab === 'skills' && <SkillsAdmin />}
-      {tab === 'certifications' && <CertificationsAdmin />}
-    </Shell>
+    <Workspace onSignOut={() => void supabase!.auth.signOut()} />
   ) : (
     <Shell>
       <SignIn />
