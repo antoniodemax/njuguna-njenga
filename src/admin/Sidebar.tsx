@@ -1,7 +1,8 @@
 import { Award, Download, ExternalLink, FolderKanban, Layers, LogOut, Menu, PanelLeftClose, PanelLeftOpen, X } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { Logo } from '../components/Logo'
-import { useInstallPrompt } from '../hooks/useInstallPrompt'
+
+import { useAdminInstall } from './useAdminInstall'
 
 export type Section = 'projects' | 'skills' | 'certifications'
 
@@ -37,12 +38,8 @@ export function Sidebar({ section, onSelect, counts, onSignOut }: Props) {
   const current = sections.find((item) => item.id === section)!
   // Chrome on Android and computers can install in one tap. Other browsers cannot be asked,
   // so there the same button shows where the option is in the browser's own menu.
-  const { canInstall, install } = useInstallPrompt()
+  const { installed, canInstall, install } = useAdminInstall()
   const [installHelp, setInstallHelp] = useState(false)
-  // Already opened from its home-screen icon: nothing left to install.
-  const [installed] = useState(
-    () => window.matchMedia('(display-mode: standalone)').matches || (navigator as { standalone?: boolean }).standalone === true,
-  )
 
   useEffect(() => {
     if (!open) return

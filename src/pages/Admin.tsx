@@ -3,6 +3,7 @@ import { ExternalLink, Pencil, Plus, Trash2 } from 'lucide-react'
 import { useCallback, useEffect, useState, type FormEvent, type ReactNode } from 'react'
 import { createProject, deleteProject, listProjects, saveOrder, updateProject, type ProjectInput } from '../admin/api'
 import { CertificationsAdmin } from '../admin/CertificationsAdmin'
+import { InstallNotice } from '../admin/InstallNotice'
 import { OrderButtons, OrderHint } from '../admin/OrderButtons'
 import { ProjectForm } from '../admin/ProjectForm'
 import { Sidebar, type Section } from '../admin/Sidebar'
@@ -318,6 +319,7 @@ function Workspace({ onSignOut }: { onSignOut: () => void }) {
           {section === 'certifications' && <CertificationsAdmin />}
         </div>
       </main>
+      <InstallNotice />
     </div>
   )
 }
