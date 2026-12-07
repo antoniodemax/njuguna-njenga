@@ -2,14 +2,14 @@ import type { Session } from '@supabase/supabase-js'
 import { ArrowDown, ArrowUp, ExternalLink, LogOut, Pencil, Plus, Trash2 } from 'lucide-react'
 import { useCallback, useEffect, useState, type FormEvent, type ReactNode } from 'react'
 import { createProject, deleteProject, listProjects, saveOrder, updateProject, type ProjectInput } from '../admin/api'
+import { CertificationsAdmin } from '../admin/CertificationsAdmin'
 import { ProjectForm } from '../admin/ProjectForm'
+import { SkillsAdmin } from '../admin/SkillsAdmin'
+import { iconButton } from '../admin/ui'
 import { Logo } from '../components/Logo'
 import { refreshProjects } from '../hooks/useProjects'
 import type { ProjectRow } from '../lib/projects'
 import { supabase } from '../lib/supabase'
-
-const iconButton =
-  'grid size-11 shrink-0 cursor-pointer place-items-center rounded-xl border border-line bg-white/5 transition-colors duration-200 hover:border-white/40 hover:bg-white/10 disabled:cursor-default disabled:opacity-35 disabled:hover:border-line disabled:hover:bg-white/5'
 
 function Shell({ children, onSignOut }: { children: ReactNode; onSignOut?: () => void }) {
   return (
@@ -18,7 +18,7 @@ function Shell({ children, onSignOut }: { children: ReactNode; onSignOut?: () =>
         <div className="mx-auto flex h-full max-w-[1000px] items-center justify-between gap-4">
           <p className="flex items-center gap-3 font-display text-2xl font-bold">
             <Logo size={34} />
-            Projects admin
+            Site admin
           </p>
           <div className="flex items-center gap-2">
             <a href="/" className="btn btn-ghost">
@@ -63,7 +63,7 @@ function SignIn() {
   return (
     <form onSubmit={submit} className="glass mx-auto max-w-[26rem] rounded-3xl p-6 sm:p-8">
       <h1 className="font-display text-4xl font-bold leading-none">Sign in</h1>
-      <p className="mt-3 text-muted">Only the owner of this site can change its projects.</p>
+      <p className="mt-3 text-muted">Only the owner of this site can change what is on it.</p>
       <label htmlFor="admin-email" className="mb-1.5 mt-6 block font-display text-lg font-semibold">
         Email
       </label>
@@ -100,7 +100,7 @@ function SignIn() {
   )
 }
 
-function Dashboard() {
+function ProjectsAdmin() {
   const [rows, setRows] = useState<ProjectRow[] | null>(null)
   // 'new' while adding, a project's id while editing it, null when the form is closed.
   const [editing, setEditing] = useState<string | null>(null)
@@ -306,13 +306,20 @@ function Dashboard() {
   )
 }
 
-/** The owner's page for adding, editing, ordering and removing projects. */
+const tabs = [
+  { id: 'projects', label: 'Projects' },
+  { id: 'skills', label: 'Skills' },
+  { id: 'certifications', label: 'Certifications' },
+] as const
+
+/** The owner's page for adding, editing, ordering and removing projects, skills and certifications. */
 export default function Admin() {
+  const [tab, setTab] = useState<(typeof tabs)[number]['id']>('projects')
   // undefined while the saved sign-in is being checked.
   const [session, setSession] = useState<Session | null | undefined>(undefined)
 
   useEffect(() => {
-    document.title = 'Projects admin'
+    document.title = 'Site admin'
     if (!supabase) return
     // Fires once with the saved sign-in, then again on every sign-in and sign-out.
     const { data } = supabase.auth.onAuthStateChange((_event, next) => setSession(next))
@@ -325,7 +332,7 @@ export default function Admin() {
         <div className="glass mx-auto max-w-[34rem] rounded-3xl p-6 sm:p-8">
           <h1 className="font-display text-4xl font-bold leading-none">Database not connected</h1>
           <p className="mt-4 text-muted">
-            The site is showing the projects saved with it. To edit them here, add <code>VITE_SUPABASE_URL</code> and{' '}
+            The site is showing the content saved with it. To edit it here, add <code>VITE_SUPABASE_URL</code> and{' '}
             <code>VITE_SUPABASE_ANON_KEY</code> to the site’s environment and deploy again. The steps are in{' '}
             <code>docs/database.md</code>.
           </p>
@@ -338,7 +345,26 @@ export default function Admin() {
 
   return session ? (
     <Shell onSignOut={() => void supabase!.auth.signOut()}>
-      <Dashboard />
+      <nav aria-label="What to edit" className="mb-10 flex flex-wrap gap-2">
+        {tabs.map((item) => (
+          <button
+            key={item.id}
+            type="button"
+            aria-current={tab === item.id ? 'page' : undefined}
+            onClick={() => setTab(item.id)}
+            className={`flex min-h-11 cursor-pointer items-center rounded-full border px-5 font-display text-[1.0625rem] font-semibold transition-colors duration-200 ${
+              tab === item.id
+                ? 'border-ember bg-ember text-[#1a0d05]'
+                : 'border-line bg-white/5 hover:border-white/40 hover:bg-white/10'
+            }`}
+          >
+            {item.label}
+          </button>
+        ))}
+      </nav>
+      {tab === 'projects' && <ProjectsAdmin />}
+      {tab === 'skills' && <SkillsAdmin />}
+      {tab === 'certifications' && <CertificationsAdmin />}
     </Shell>
   ) : (
     <Shell>

@@ -81,7 +81,7 @@ await writeFile(path.join(dist, 'projects', 'index.html'), allProjects)
 // The owner's admin is not prerendered: it gets the empty shell, hidden from search engines.
 let admin = withHead(template.replace(/\s*<script type="application\/ld\+json">[\s\S]*?<\/script>/, ''), {
   route: '/admin',
-  title: 'Projects admin',
+  title: 'Site admin',
   description: 'Sign-in for the owner of this site.',
 })
 admin = swap(admin, /<meta name="robots" content="[^"]*" \/>/, '<meta name="robots" content="noindex, nofollow" />')

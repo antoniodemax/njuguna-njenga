@@ -1,0 +1,200 @@
+[
+  {
+    "id": "f3cb909f-23a8-4aea-8bca-c3104254d3d8",
+    "group_name": "Cloud and AI",
+    "name": "AWS Solutions Architect Professional",
+    "issuer": null,
+    "year": null,
+    "in_progress": true,
+    "position": 1
+  },
+  {
+    "id": "c8cbf5c5-7667-4e71-a633-2dd2c784b2f0",
+    "group_name": "Cloud and AI",
+    "name": "AWS Certified Generative AI Developer, Professional (AIP-C01)",
+    "issuer": null,
+    "year": null,
+    "in_progress": true,
+    "position": 2
+  },
+  {
+    "id": "5f1e7e34-c521-4f8e-8f71-76a09fb087f5",
+    "group_name": "Cloud and AI",
+    "name": "AWS AI Practitioner",
+    "issuer": null,
+    "year": "2026",
+    "in_progress": false,
+    "position": 3
+  },
+  {
+    "id": "37d5eb31-65f0-4e69-a015-6f5264de049a",
+    "group_name": "Cloud and AI",
+    "name": "Amazon Bedrock AgentCore Getting Started",
+    "issuer": "AWS",
+    "year": "2026",
+    "in_progress": false,
+    "position": 4
+  },
+  {
+    "id": "92fd8f71-19db-4526-92e8-5c70ca1951ec",
+    "group_name": "Cloud and AI",
+    "name": "AWS Engagement Security Training for Partners",
+    "issuer": "AWS",
+    "year": "2026",
+    "in_progress": false,
+    "position": 5
+  },
+  {
+    "id": "1deb65a9-e31c-46fb-8f83-b71206f87017",
+    "group_name": "Cloud and AI",
+    "name": "Google Cloud Professional Cloud Architect",
+    "issuer": null,
+    "year": null,
+    "in_progress": false,
+    "position": 6
+  },
+  {
+    "id": "3414fb90-28e5-426f-80bd-8a6a8cea178f",
+    "group_name": "Cloud and AI",
+    "name": "Kubernetes and Cloud Native Associate (KCNA)",
+    "issuer": "Linux Foundation",
+    "year": "2026",
+    "in_progress": false,
+    "position": 7
+  },
+  {
+    "id": "808bb969-ecab-4910-8d78-61fba9bcd202",
+    "group_name": "Cloud and AI",
+    "name": "Introduction to Linux",
+    "issuer": "Linux Foundation",
+    "year": "2026",
+    "in_progress": false,
+    "position": 8
+  },
+  {
+    "id": "4538de9c-40fa-4d73-b24f-86e65d914b65",
+    "group_name": "Cloud and AI",
+    "name": "GitHub Actions Professional Certificate",
+    "issuer": null,
+    "year": null,
+    "in_progress": false,
+    "position": 9
+  },
+  {
+    "id": "358d14f2-5001-42e8-9fdd-d6467d7f69c8",
+    "group_name": "Cloud and AI",
+    "name": "AI for Software Engineering",
+    "issuer": "Power Learn Project",
+    "year": "2025",
+    "in_progress": false,
+    "position": 10
+  },
+  {
+    "id": "24aa8bd9-b3d0-4c0a-aecd-b81fc924f592",
+    "group_name": "Cloud and AI",
+    "name": "What Is Generative AI",
+    "issuer": null,
+    "year": null,
+    "in_progress": false,
+    "position": 11
+  },
+  {
+    "id": "9e1c95f6-8455-4790-b288-b2be5857bdab",
+    "group_name": "Cloud and AI",
+    "name": "Career Essentials in Data Analysis",
+    "issuer": "Microsoft and LinkedIn",
+    "year": null,
+    "in_progress": false,
+    "position": 12
+  },
+  {
+    "id": "3d399756-ac5a-4f38-996d-3bdde9b058c6",
+    "group_name": "Computer science and deep learning",
+    "name": "CS50 Artificial Intelligence with Python",
+    "issuer": "Harvard",
+    "year": "2026",
+    "in_progress": false,
+    "position": 13
+  },
+  {
+    "id": "d9b1bfe0-2c0b-49ee-a556-39fe6b549f6a",
+    "group_name": "Computer science and deep learning",
+    "name": "CS50 Introduction to Computer Science",
+    "issuer": "Harvard",
+    "year": "2026",
+    "in_progress": false,
+    "position": 14
+  },
+  {
+    "id": "b3019d59-9007-49c8-ac1f-506c8279c33b",
+    "group_name": "Computer science and deep learning",
+    "name": "Deep Learning Specialization",
+    "issuer": "DeepLearning.AI",
+    "year": "2026",
+    "in_progress": false,
+    "position": 15
+  },
+  {
+    "id": "f6916578-d601-4a2e-89d8-7a9bc9ee1cab",
+    "group_name": "Computer science and deep learning",
+    "name": "PyTorch for Deep Learning",
+    "issuer": null,
+    "year": "2026",
+    "in_progress": false,
+    "position": 16
+  },
+  {
+    "id": "b5a62e55-2ae4-43b5-8963-361775cd005d",
+    "group_name": "Computer science and deep learning",
+    "name": "Software Design Architect",
+    "issuer": "Coursera",
+    "year": "2026",
+    "in_progress": false,
+    "position": 17
+  },
+  {
+    "id": "298a5d3d-1634-43c6-b225-60c635759c40",
+    "group_name": "Blockchain",
+    "name": "Hedera Hashgraph Developer Certificate",
+    "issuer": null,
+    "year": "2025",
+    "in_progress": false,
+    "position": 18
+  },
+  {
+    "id": "59b768e5-c9d9-47d7-a2e0-ecc19e412c75",
+    "group_name": "Blockchain",
+    "name": "Building an Ethereum Blockchain App: Smart Contracts",
+    "issuer": null,
+    "year": "2025",
+    "in_progress": false,
+    "position": 19
+  },
+  {
+    "id": "820a8501-34fe-4e09-9fe4-361b862b5e7e",
+    "group_name": "Hackathons and awards",
+    "name": "AI Data Harness Solution Developer, Open Agent Hackathon",
+    "issuer": "Zetaris with SpaceXSI",
+    "year": "Nov 2026",
+    "in_progress": false,
+    "position": 20
+  },
+  {
+    "id": "15d5714d-4f1f-43aa-b704-36e31f72a292",
+    "group_name": "Hackathons and awards",
+    "name": "MeTTa Builder, project delivered and demonstrated",
+    "issuer": "BASIX Omniversity Hackathon",
+    "year": "Oct 2026",
+    "in_progress": false,
+    "position": 21
+  },
+  {
+    "id": "0ab88ccb-3e49-4bd1-94fe-a2d98bae364e",
+    "group_name": "Hackathons and awards",
+    "name": "Team captain, 4th Hack-Nation Hackathon",
+    "issuer": null,
+    "year": "2026",
+    "in_progress": false,
+    "position": 22
+  }
+]

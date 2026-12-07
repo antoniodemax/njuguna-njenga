@@ -12,8 +12,11 @@ function client() {
 
 /** Turns the database's refusal into a sentence the owner can act on. */
 function explain(error: { message: string; code?: string }): Error {
+  if (error.code === '42P01' || error.code === 'PGRST205') {
+    return new Error('This table does not exist yet. Run the newest file in supabase/migrations in the Supabase SQL editor.')
+  }
   if (error.code === '42501' || /row-level security/i.test(error.message)) {
-    return new Error('This account is not allowed to change projects. Its user id must be in the owners table.')
+    return new Error('This account is not allowed to make changes. Its user id must be in the owners table.')
   }
   return new Error(error.message)
 }
@@ -69,4 +72,39 @@ export async function removeScreenshot(imageUrl: string): Promise<void> {
   const { error } = await client().storage.from(IMAGE_BUCKET).remove([imageUrl.slice(publicPrefix.length)])
   // The project itself is already saved; a leftover file is not worth failing over.
   if (error) console.warn('Could not delete the old screenshot:', error.message)
+}
+
+// Skills and certifications: plain rows, with no files attached.
+
+export type ContentTable = 'skill_groups' | 'certifications'
+
+export async function listRows<T>(table: ContentTable, columns: string): Promise<T[]> {
+  const { data, error } = await client().from(table).select(columns).order('position').order('name')
+  if (error) throw explain(error)
+  return data as unknown as T[]
+}
+
+export async function insertRow(table: ContentTable, values: Record<string, unknown>): Promise<void> {
+  const { error } = await client().from(table).insert(values)
+  if (error) throw explain(error)
+}
+
+export async function updateRow(table: ContentTable, id: string, changes: Record<string, unknown>): Promise<void> {
+  // Ask for the row back: a write that security rules block changes nothing and reports no error.
+  const { data, error } = await client().from(table).update(changes).eq('id', id).select('id')
+  if (error) throw explain(error)
+  if (!data?.length) throw explain({ message: 'row-level security' })
+}
+
+export async function deleteRow(table: ContentTable, id: string): Promise<void> {
+  const { data, error } = await client().from(table).delete().eq('id', id).select('id')
+  if (error) throw explain(error)
+  if (!data?.length) throw explain({ message: 'row-level security' })
+}
+
+/** Swaps the places of two rows in a list. */
+export async function swapPositions(table: ContentTable, a: { id: string; position: number }, b: { id: string; position: number }) {
+  // Rows that were given the same position still need to end up in a different order.
+  const [first, second] = a.position === b.position ? [b.position, b.position + 1] : [b.position, a.position]
+  await Promise.all([updateRow(table, a.id, { position: first }), updateRow(table, b.id, { position: second })])
 }

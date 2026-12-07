@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { coverCrop, SHOT_HEIGHT, SHOT_WIDTH } from '../admin/image'
 import { snapshotProjects } from '../hooks/useProjects'
+import { snapshotCertifications, snapshotSkills } from '../hooks/useSkills'
+import { groupCertifications, parseSkillItems, type Certification } from './skills'
 import { categoriesOf, featuredProjects, fromRow, isHttpsUrl, sortByPosition, type Project, type ProjectRow } from './projects'
 
 const row: ProjectRow = {
@@ -120,5 +122,40 @@ describe('saved snapshot', () => {
       if (p.image.startsWith('/')) expect(shippedShots, p.image).toContain(p.image.replace('/shots/', ''))
       else expect(isHttpsUrl(p.image), p.image).toBe(true)
     }
+  })
+})
+
+describe('skills and certifications', () => {
+  const cert = (changes: Partial<Certification>): Certification => ({
+    id: 'c',
+    group_name: 'Cloud',
+    name: 'Cert',
+    issuer: null,
+    year: null,
+    in_progress: false,
+    position: 1,
+    ...changes,
+  })
+
+  it('puts certificates under their headings, each heading where its first one sits', () => {
+    const groups = groupCertifications([
+      cert({ id: '3', name: 'C', group_name: 'Cloud', position: 3 }),
+      cert({ id: '2', name: 'B', group_name: 'Awards', position: 2 }),
+      cert({ id: '1', name: 'A', group_name: 'Cloud', position: 1 }),
+    ])
+    expect(groups.map((g) => [g.name, g.items.map((c) => c.name)])).toEqual([
+      ['Cloud', ['A', 'C']],
+      ['Awards', ['B']],
+    ])
+  })
+
+  it('reads typed skills one per line or by commas, dropping blanks and repeats', () => {
+    expect(parseSkillItems(' React\n\nNext.js, react ,Tailwind CSS\n')).toEqual(['React', 'Next.js', 'Tailwind CSS'])
+  })
+
+  it('ships a snapshot of both lists', () => {
+    expect(snapshotSkills.length).toBeGreaterThan(0)
+    expect(snapshotSkills.every((group) => group.items.length > 0)).toBe(true)
+    expect(snapshotCertifications.length).toBeGreaterThan(0)
   })
 })

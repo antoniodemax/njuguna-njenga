@@ -1,0 +1,105 @@
+[
+  {
+    "id": "e8f4e13a-11ef-4540-992c-bf721c516993",
+    "name": "AI and ML",
+    "items": [
+      "Agentic AI",
+      "RAG",
+      "Amazon Bedrock AgentCore",
+      "OpenAI API",
+      "LangChain",
+      "Vertex AI",
+      "Model fine-tuning",
+      "Vector embeddings",
+      "PyTorch",
+      "TensorFlow",
+      "Keras",
+      "Transformers",
+      "NLP",
+      "Computer vision",
+      "On-device ML (TensorFlow Lite, CoreML)",
+      "Voice and vision pipelines (Whisper, MobileNet)"
+    ],
+    "position": 1
+  },
+  {
+    "id": "5e2a8a1b-6bed-43f5-818f-052052aa032c",
+    "name": "Backend",
+    "items": [
+      "Node.js",
+      "Python (FastAPI, Django)",
+      "TypeScript",
+      "REST and GraphQL APIs",
+      "Neo4j",
+      "Celery",
+      "Redis",
+      "Docker"
+    ],
+    "position": 2
+  },
+  {
+    "id": "85ce644e-2521-47c1-b7f1-a7aa6174325a",
+    "name": "Frontend and mobile",
+    "items": [
+      "React",
+      "Next.js (App Router, Server Components)",
+      "Tailwind CSS",
+      "shadcn/ui",
+      "React Native",
+      "Expo",
+      "Flutter",
+      "Kotlin",
+      "Android SDK"
+    ],
+    "position": 3
+  },
+  {
+    "id": "73d3ac38-1634-46cd-a68e-156dcae2add3",
+    "name": "Cloud and DevOps",
+    "items": [
+      "AWS",
+      "Azure ML",
+      "GCP",
+      "Kubernetes",
+      "Terraform",
+      "GitHub Actions",
+      "CI/CD pipelines"
+    ],
+    "position": 4
+  },
+  {
+    "id": "88bd5e18-6abe-4a1d-bc2e-3f2bb22ad436",
+    "name": "Fintech and databases",
+    "items": [
+      "M-Pesa Daraja",
+      "BitSacco API",
+      "Hedera Hashgraph",
+      "Stripe Checkout",
+      "PostgreSQL",
+      "MongoDB",
+      "Supabase",
+      "Neon",
+      "Convex",
+      "Sanity",
+      "AuroraDB",
+      "CockroachDB",
+      "Pinecone"
+    ],
+    "position": 5
+  },
+  {
+    "id": "021f7520-05f8-4e45-98b1-d2abb294c72e",
+    "name": "Data engineering",
+    "items": [
+      "Apache Airflow",
+      "Azure Data Factory",
+      "BigQuery ML",
+      "Selenium",
+      "SQL",
+      "Data modelling",
+      "Power BI",
+      "Tableau"
+    ],
+    "position": 6
+  }
+]

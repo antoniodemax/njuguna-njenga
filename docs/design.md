@@ -6,7 +6,7 @@ Send visitors to Njuguna's live projects and his two GitHub profiles. Everything
 ## Pages
 - `/`: the home page, in the order below.
 - `/projects`: every project. The header, then "Everything I have built" over an ember glow, filter pills (one per kind, the chosen one in ember), and the cards in a grid of up to three columns. Cards rise in when the list changes.
-- `/admin`: the owner's sign-in and project list. Not linked from the site and hidden from search engines. See `docs/database.md`.
+- `/admin`: the owner's sign-in, then tabs for projects, skills and certifications. Not linked from the site and hidden from search engines. See `docs/database.md`.
 
 ## Home page order
 1. **Hero**: "Hi, I am" and his name set edge to edge over an ember glow; role, one-line statement, buttons to the projects and GitHub; four figures from the CV that count up once as the page loads (about two seconds).
@@ -46,7 +46,7 @@ The header is a full-width frosted bar: logo and name on the left, plain text li
 - `src/assets/hero-portrait.(png|webp)`: a cut-out portrait with a transparent background. When present it stands in front of the name in the hero. Needs a sharp, front-facing, chest-up photo at least 1500px wide.
 
 ## Where things live
-- All copy and links except the projects: `src/content/`.
-- Projects: the Supabase database, edited at `/admin`. `src/content/projects.snapshot.json` is the copy built into the pages; `npm run build` refreshes it. Setup is in `docs/database.md`.
+- Copy and links (profile, about, client work, education): `src/content/`.
+- Projects, skills and certifications: the Supabase database, edited at `/admin`. The `src/content/*.snapshot.json` files are the copies built into the pages; `npm run build` refreshes them. Setup is in `docs/database.md`.
 - Colours, glass, glow and buttons: `src/index.css`.
 - The site address used for search engines and link previews, and the database address: `.env`.

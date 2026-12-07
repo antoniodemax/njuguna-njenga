@@ -1,11 +1,11 @@
-# Projects database: setup and upkeep
+# Site database: setup and upkeep
 
-The project cards come from a Supabase database. The owner edits them at `/admin`. Until the database is connected, the site runs from the snapshot saved in `src/content/projects.snapshot.json` and `/admin` says "Database not connected".
+The projects, skills and certifications come from a Supabase database. The owner edits them at `/admin`, which has a tab for each. Until the database is connected, the site runs from the snapshots saved in `src/content/*.snapshot.json` and `/admin` says "Database not connected".
 
 ## One-time setup
 
 1. **Create the project.** At supabase.com, create a new project. From Project Settings > API, copy the project URL and the anon (publishable) key.
-2. **Create the tables.** Open the SQL editor, paste all of `supabase/migrations/0001_projects.sql`, and run it.
+2. **Create the tables.** Open the SQL editor, paste all of `supabase/migrations/0001_projects.sql`, and run it. Then do the same with `0002_skills_certifications.sql`, which also fills in the skills and certifications that were on the site before the database.
 3. **Create the owner's account.** Authentication > Users > Add user, with his email and a password. Copy the user's id.
 4. **Allow him to edit.** In the SQL editor, run:
    ```sql
@@ -29,6 +29,7 @@ The service role key bypasses every rule in the database. It belongs only in `.e
 
 ## If something looks wrong
 
-- **`/admin` says "This account is not allowed to change projects":** the signed-in user's id is not in `owners` (step 4).
+- **`/admin` says "This table does not exist yet":** a file in `supabase/migrations` has not been run (step 2).
+- **`/admin` says "This account is not allowed to make changes":** the signed-in user's id is not in `owners` (step 4).
 - **The admin stops loading after a quiet spell:** free Supabase projects can be paused after a period with no activity. Resume it from the Supabase dashboard. Visitors still see every project meanwhile, from the snapshot.
 - **A forgotten password:** Authentication > Users > the owner's row > Send password recovery, or set a new one there.
